@@ -1,6 +1,6 @@
 // Cache only the app shell; guesses and boards remain in localStorage.
 const PREFIX='music-bingo-shell-';
-const CACHE=PREFIX+'v9';
+const CACHE=PREFIX+'v10';
 const ROOT=self.registration.scope;
 const url=name=>new URL(name,ROOT).href;
 const ENTRY=url('index.html');
@@ -20,7 +20,7 @@ self.addEventListener('fetch',event=>{
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
       try{
-        const response=await fetch(request);
+        const response=await fetch(request,{cache:'no-store'});
         if(response.ok){try{await cache.put(ENTRY,response.clone())}catch{}}
         return response;
       }catch{
