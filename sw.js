@@ -1,6 +1,6 @@
 // Cache only the app shell; guesses and boards remain in localStorage.
 const PREFIX='music-bingo-shell-';
-const CACHE=PREFIX+'v5';
+const CACHE=PREFIX+'v6';
 const ROOT=self.registration.scope;
 const url=name=>new URL(name,ROOT).href;
 const ENTRY=url('index.html');

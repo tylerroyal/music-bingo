@@ -20,7 +20,9 @@ footer.utility{border-top:1px solid #364253;padding-top:14px;margin-top:18px}foo
 .tools{margin-bottom:7px}.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:4px;margin:0 0 14px;padding:7px 4px;background:#202936;border:1px solid #364253;border-radius:11px;font-size:clamp(10px,2.9vw,12px);line-height:1.15;color:#d5deec} .legend>button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;min-height:44px;text-align:center;font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:7px;padding:3px 1px;cursor:pointer;touch-action:manipulation}.legend>button[aria-pressed=true]{border-color:#aabbd2;background:#364253;color:#fff}.legend>button>span{display:block;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}.legend i{display:inline-grid;place-items:center;width:30px;height:23px;border-radius:5px;color:#14202c;font-size:15px;font-style:normal;font-weight:850}.legend i.wide{font-size:10px}
 
 .quick-answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.quick-answers.two{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-answers[hidden]{display:none}.quick-answers button{font:600 14px system-ui;background:#283343;color:#e8edf6;border:1px solid #48566c;border-radius:9px;min-height:44px;padding:5px 3px;cursor:pointer;touch-action:manipulation}.quick-answers button[aria-pressed=true]{background:#e7edfa;color:#131821;border-color:#e7edfa}#answer.compact{min-height:52px;height:52px;resize:vertical}#build-number{text-align:center;font-size:12px;color:var(--muted);margin:12px 0 0;font-variant-numeric:tabular-nums}
-</style></head><body><main><header><div><h1>Music Bingo</h1><div class="sub" id="board-code">Your personal scorecard</div></div><button class="quiet" id="new">New game</button></header><div class="board" id="board" role="group" aria-label="Bingo scorecard"></div><div class="score"><span id="count"></span><span class="status" id="status" role="status"></span></div><div class="tools"><label class="toggle" for="symbols"><input type="checkbox" id="symbols"> Colorblind mode</label><label class="side-picker" for="spinner-side">Spinner <select id="spinner-side"><option value="A">Side A</option><option value="B">Side B</option></select></label></div><div class="legend" id="symbol-legend" aria-label="Spinner categories"></div><section class="answer"><label for="answer" id="answer-label">Your answer</label><div class="quick-answers" id="quick-answers" role="group" aria-label="Quick answers" hidden></div><textarea id="answer" placeholder="Type your guess…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><div class="answer-tools"><button class="quiet" id="clear">Clear</button><button class="quiet" id="hide-answer">Hide answer</button><button class="primary" id="show-answer">Show large</button></div></section><p class="hint">After a correct answer, tap one square of the matching color. Tap again to undo. Five in a row, column or diagonal wins. Your board and answer stay on this device. If another player has the same board code, choose New game before playing. </p><p class="hint" id="storage"></p><footer class="utility"><button class="quiet" id="share">Share game</button><button class="quiet" id="install">Install app</button></footer><p id="build-number">Build 005</p></main><dialog id="reset"><h2>Start a new game?</h2><p>Your current board and progress will be replaced by a fresh balanced layout.</p><div class="actions"><button class="quiet" id="cancel">Keep playing</button><button class="primary" id="confirm">New board</button></div></dialog><dialog id="answer-screen" aria-labelledby="answer-title"><p class="answer-caption" id="answer-title">Your answer</p><div class="answer-stage"><div class="big-answer" id="big-answer"></div></div><div class="screen-actions"><button class="quiet" id="answer-back">Edit answer</button><button class="primary" id="answer-action">Reveal answer</button></div></dialog><dialog id="install-help"><h2>Install Music Bingo</h2><p class="install-help">On iPhone, open this site in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, and tap Add.</p><p class="install-help">On Android, use your browser menu and choose Install app or Add to Home screen. Open the app online once before playing offline.</p><button class="primary" id="install-close">Done</button></dialog>
+
+#answer[hidden],#year-answer[hidden],#decade-pages[hidden],#bonus-hint[hidden]{display:none}#year-answer{display:block;width:min(100%,190px);margin:0 auto;min-height:58px;padding:10px 5px 10px 14px;border:1px solid #48566c;border-radius:12px;background:#101621;color:white;font:700 32px system-ui;text-align:center;letter-spacing:.22em;font-variant-numeric:tabular-nums}#year-answer::placeholder{color:#91a0b5;font-weight:500}#year-answer:focus-visible{outline:3px solid white;outline-offset:2px}#decade-pages{display:block;margin:0 auto 6px;padding:5px 10px;color:#d5deec;background:transparent;border:0;font:600 13px system-ui;cursor:pointer;min-height:32px}#bonus-hint{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.35;text-align:center}.quick-answers.two{margin-bottom:0}.quick-answers.two button{font-size:17px;min-height:52px}
+</style></head><body><main><header><div><h1>Music Bingo</h1><div class="sub" id="board-code">Your personal scorecard</div></div><button class="quiet" id="new">New game</button></header><div class="board" id="board" role="group" aria-label="Bingo scorecard"></div><div class="score"><span id="count"></span><span class="status" id="status" role="status"></span></div><div class="tools"><label class="toggle" for="symbols"><input type="checkbox" id="symbols"> Colorblind mode</label><label class="side-picker" for="spinner-side">Spinner <select id="spinner-side"><option value="A">Side A</option><option value="B">Side B</option></select></label></div><div class="legend" id="symbol-legend" aria-label="Spinner categories"></div><section class="answer"><label for="answer" id="answer-label">Your answer</label><div class="quick-answers" id="quick-answers" role="group" aria-labelledby="answer-label" hidden></div><textarea id="answer" placeholder="Type your guess…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><input id="year-answer" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="YYYY" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Four-digit release year" hidden><button id="decade-pages" type="button" hidden>Earlier decades</button><p id="bonus-hint" hidden>Exact year: remove one opponent’s mark.</p><div class="answer-tools"><button class="quiet" id="clear">Clear</button><button class="quiet" id="hide-answer">Hide answer</button><button class="primary" id="show-answer">Show large</button></div></section><p class="hint">After a correct answer, tap one square of the matching color. Tap again to undo. Five in a row, column or diagonal wins. Your board and answer stay on this device. If another player has the same board code, choose New game before playing. </p><p class="hint" id="storage"></p><footer class="utility"><button class="quiet" id="share">Share game</button><button class="quiet" id="install">Install app</button></footer><p id="build-number">Build 006</p></main><dialog id="reset"><h2>Start a new game?</h2><p>Your current board and progress will be replaced by a fresh balanced layout.</p><div class="actions"><button class="quiet" id="cancel">Keep playing</button><button class="primary" id="confirm">New board</button></div></dialog><dialog id="answer-screen" aria-labelledby="answer-title"><p class="answer-caption" id="answer-title">Your answer</p><div class="answer-stage"><div class="big-answer" id="big-answer"></div></div><div class="screen-actions"><button class="quiet" id="answer-back">Edit answer</button><button class="primary" id="answer-action">Reveal answer</button></div></dialog><dialog id="install-help"><h2>Install Music Bingo</h2><p class="install-help">On iPhone, open this site in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, and tap Add.</p><p class="install-help">On Android, use your browser menu and choose Install app or Add to Home screen. Open the app online once before playing offline.</p><button class="primary" id="install-close">Done</button></dialog>
 <script>
 'use strict';
 const LINES=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i*5+j)).concat(Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>j*5+i)),[[0,6,12,18,24],[4,8,12,16,20]]);
@@ -98,37 +100,65 @@ try{symbolsOn=localStorage.getItem('music-bingo-symbols')==='true'}catch{}
 function setSymbols(on){symbolsOn=on;$('symbols').checked=on;document.body.classList.toggle('colorblind',on);try{localStorage.setItem('music-bingo-symbols',String(on))}catch{}}
 $('symbols').addEventListener('change',()=>setSymbols($('symbols').checked));
 
-function selectCategory(category){state.category=category;refreshContext();save()}
+let olderDecades=false;
 const DECADES=['1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'];
+const EARLIER=['1890s','1900s','1910s','1920s','1930s','1940s'];
 function entryConfig(side,c){
- if(c===null)return {placeholder:'Type your guess…',mode:'text',choices:[]};
- if(c===4)return {placeholder:'Or type a decade…',mode:'text',choices:DECADES};
- if(side==='A'&&c===1)return {placeholder:'Or type your guess…',mode:'text',choices:['Solo','Group']};
- if(side==='A'&&c===3)return {placeholder:'Or type your guess…',mode:'text',choices:['Before 2000','2000 or later']};
- if(c===2||(side==='A'&&c===0)||(side==='B'&&c===3))return {placeholder:'Enter a four-digit year…',mode:'numeric',choices:[]};
- return {placeholder:c===0?'Enter artist name…':'Enter song title…',mode:'text',choices:[]};
+ if(c===null)return {mode:'text',placeholder:'Type your guess…'};
+ if(c===4)return {mode:'decade'};
+ if(side==='A'&&c===1)return {mode:'choice',choices:['Solo','Group']};
+ if(side==='A'&&c===3)return {mode:'choice',choices:['Before 2000','2000 or later']};
+ if(c===2||(side==='A'&&c===0)||(side==='B'&&c===3))return {mode:'year'};
+ return {mode:'text',placeholder:c===0?'Enter artist name…':'Enter song title…'};
+}
+function validAnswer(value,cfg=entryConfig(spinnerSide,state.category)){
+ if(cfg.mode==='year')return /^[0-9]{4}$/.test(value);
+ if(cfg.mode==='choice')return cfg.choices.includes(value);
+ if(cfg.mode==='decade')return [...DECADES,...EARLIER].includes(value);
+ return value.trim().length>0;
+}
+function selectCategory(category){
+ state.category=category;
+ const cfg=entryConfig(spinnerSide,category);
+ if(state.answer&&!validAnswer(state.answer,cfg))state.answer='';
+ if(category===4)olderDecades=EARLIER.includes(state.answer);
+ state.answerHidden=false;refreshContext();save();
+}
+function syncAnswerFields(){
+ const value=state.answerHidden?'':state.answer,mode=entryConfig(spinnerSide,state.category).mode;
+ $('answer').value=mode==='text'?value:'';$('year-answer').value=mode==='year'?value:'';
 }
 function refreshContext(){
- const c=state.category,cfg=entryConfig(spinnerSide,c),input=$('answer'),quick=$('quick-answers');
+ const c=state.category,cfg=entryConfig(spinnerSide,c),input=$('answer'),year=$('year-answer'),quick=$('quick-answers'),pages=$('decade-pages');
+ const isYear=cfg.mode==='year',isText=cfg.mode==='text',isDecade=cfg.mode==='decade';
+ if(state.answerHidden&&!validAnswer(state.answer,cfg))state.answerHidden=false;
+ // Old builds allowed free text for every category; discard only incompatible legacy values.
+ if((isYear&&!/^[0-9]{0,4}$/.test(state.answer))||((isDecade||cfg.mode==='choice')&&state.answer&&!validAnswer(state.answer,cfg)))state.answer='';
  $('answer-label').textContent=c===null?'Your answer':'Your answer · '+CATEGORIES[spinnerSide][c][1];
+ $('answer-label').setAttribute('for',isYear?'year-answer':isText?'answer':'');
  Array.from($('symbol-legend').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===c)));
- input.setAttribute('inputmode',cfg.mode);input.placeholder=cfg.placeholder;input.classList.toggle('compact',cfg.choices.length>0);
- quick.replaceChildren();quick.hidden=cfg.choices.length===0;quick.classList.toggle('two',cfg.choices.length===2);
- cfg.choices.forEach(value=>{
+ input.hidden=!isText;input.placeholder=cfg.placeholder||'';input.classList.toggle('compact',false);
+ year.hidden=!isYear;pages.hidden=!isDecade;pages.textContent=olderDecades?'Recent decades':'Earlier decades';
+ $('bonus-hint').hidden=!(spinnerSide==='A'&&isYear);
+ const choices=isDecade?(olderDecades?EARLIER:DECADES):(cfg.choices||[]);
+ quick.replaceChildren();quick.hidden=choices.length===0;quick.classList.toggle('two',cfg.mode==='choice');
+ choices.forEach(value=>{
   const btn=document.createElement('button');btn.type='button';btn.textContent=value;
-  btn.onclick=()=>{state.answer=value;state.answerHidden=false;input.value=value;answerButtons();save()};
+  btn.onclick=()=>{state.answer=value;state.answerHidden=false;syncAnswerFields();answerButtons();save()};
   quick.append(btn);
  });
- answerButtons();
+ syncAnswerFields();answerButtons();
 }
+$('decade-pages').onclick=()=>{olderDecades=!olderDecades;refreshContext()};
 function answerButtons(){
- const empty=!state.answer.trim();$('hide-answer').disabled=empty;$('show-answer').disabled=empty;$('clear').disabled=!state.answer;
+ const valid=validAnswer(state.answer);$('hide-answer').disabled=!valid;$('show-answer').disabled=!valid;$('clear').disabled=!state.answer;
  Array.from($('quick-answers').children).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===state.answer)));
 }
 function pulseMark(){try{if(typeof navigator.vibrate==='function')navigator.vibrate(15)}catch{}}
 
 function answerScreen(mode){
-  answerMode=mode;state.answerHidden=true;$('answer').value='';save();
+  if(!validAnswer(state.answer))return;
+  answerMode=mode;state.answerHidden=true;syncAnswerFields();save();
   if(mode==='revealed')largeView=true;
   $('answer-screen').classList.toggle('landscape-answer',largeView);
   const hidden=mode==='hidden',big=$('big-answer');
@@ -139,7 +169,7 @@ function answerScreen(mode){
   $('answer-action').textContent=hidden?'Reveal answer':'Hide again';
   if(!$('answer-screen').open)$('answer-screen').showModal();
 }
-function closeAnswer(){state.answerHidden=false;largeView=false;$('answer-screen').classList.toggle('landscape-answer',false);$('answer-screen').close();$('big-answer').textContent='';$('answer').value=state.answer;answerButtons();save()}
+function closeAnswer(){state.answerHidden=false;largeView=false;$('answer-screen').classList.toggle('landscape-answer',false);$('answer-screen').close();$('big-answer').textContent='';syncAnswerFields();answerButtons();save()}
 $('hide-answer').onclick=()=>answerScreen('hidden');
 $('show-answer').onclick=()=>answerScreen('revealed');
 $('answer-action').onclick=()=>answerScreen(answerMode==='hidden'?'revealed':'hidden');
@@ -154,6 +184,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true}catch{canSave=false}$('storage').textContent=canSave?'Progress saved on this device.':'Storage unavailable: keep this tab open.'}
 function update(){const wins=winning(state.marks),winSet=new Set(wins.flat());[...$('board').children].forEach((btn,i)=>{btn.setAttribute('aria-pressed',String(state.marks.includes(i)));btn.classList.toggle('winning',winSet.has(i))});$('count').textContent=state.marks.length+' of 25 marked';$('status').textContent=wins.length?'BINGO!':'';save()}
-function render(){const code=boardCode(state.board);$('board-code').textContent=code?'Board '+code:'Previous version · new game for code';$('board').replaceChildren();state.board.forEach((c,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='cell c'+c;const symbol=document.createElement('span');symbol.className='symbol';symbol.setAttribute('aria-hidden','true');btn.append(symbol);btn.onclick=()=>{state.marks=state.marks.includes(i)?state.marks.filter(x=>x!==i):[...state.marks,i];update();pulseMark()};$('board').append(btn)});$('answer').value=state.answerHidden?'':state.answer;answerButtons();setSide(spinnerSide);setSymbols(symbolsOn);update()}
-$('answer').addEventListener('input',()=>{state.answer=$('answer').value;answerButtons();save()});$('clear').onclick=()=>{state.answer='';state.answerHidden=false;$('answer').value='';answerButtons();save()};$('new').onclick=()=>$('reset').showModal();$('cancel').onclick=()=>$('reset').close();$('confirm').onclick=()=>{state=fresh(state.board);$('reset').close();render()};$('share').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'Music Bingo',url})}else{await navigator.clipboard.writeText(url);$('share').textContent='Link copied';setTimeout(()=>$('share').textContent='Share game',2000)}}catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}};render();if(state.answerHidden)answerScreen('hidden');
+function render(){const code=boardCode(state.board);$('board-code').textContent=code?'Board '+code:'Previous version · new game for code';$('board').replaceChildren();state.board.forEach((c,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='cell c'+c;const symbol=document.createElement('span');symbol.className='symbol';symbol.setAttribute('aria-hidden','true');btn.append(symbol);btn.onclick=()=>{state.marks=state.marks.includes(i)?state.marks.filter(x=>x!==i):[...state.marks,i];update();pulseMark()};$('board').append(btn)});olderDecades=EARLIER.includes(state.answer);setSide(spinnerSide);setSymbols(symbolsOn);update()}
+$('answer').addEventListener('input',()=>{if(entryConfig(spinnerSide,state.category).mode!=='text')return;state.answer=$('answer').value;state.answerHidden=false;answerButtons();save()});$('year-answer').addEventListener('input',()=>{if(entryConfig(spinnerSide,state.category).mode!=='year')return;const field=$('year-answer'),digits=field.value.replace(/[^0-9]/g,'').slice(0,4);field.value=digits;state.answer=digits;state.answerHidden=false;answerButtons();save()});$('clear').onclick=()=>{state.answer='';state.answerHidden=false;syncAnswerFields();answerButtons();save()};$('new').onclick=()=>$('reset').showModal();$('cancel').onclick=()=>$('reset').close();$('confirm').onclick=()=>{state=fresh(state.board);$('reset').close();render()};$('share').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'Music Bingo',url})}else{await navigator.clipboard.writeText(url);$('share').textContent='Link copied';setTimeout(()=>$('share').textContent='Share game',2000)}}catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}};render();if(state.answerHidden)answerScreen('hidden');
 </script></body></html>
